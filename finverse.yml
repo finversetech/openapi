@@ -1221,8 +1221,9 @@ definitions:
         maxLength: 100
       customization_id:
         type: string
+        pattern: &ULID_PATTERN "^[0-9A-HJKMNP-TV-Z]{26}$"
         description: The customization id if the customer wishes to embed it into link token for spawning link with their choice of stuffs
-        example: AULIDGOESHERE
+        example: 01ARZ3NDEKTSV4RRFFQ69G5FAV
         maxLength: 100
       institution_id:
         type: string
@@ -1471,6 +1472,7 @@ definitions:
         $ref: "#/definitions/EncryptedPayload"
       action_id:
         type: string
+        pattern: *ULID_PATTERN
         description: The action id
         example: 01ARZ3NDEKTSV4RRFFQ69G5FAV
         maxLength: 100
@@ -2525,6 +2527,7 @@ definitions:
         maxLength: 3
       payment_method_id:
         type: string
+        pattern: *ULID_PATTERN
         description: ID of the payment method this pament is referring to.
       payment_details:
         description: Additional details required for each payment type.
@@ -2545,6 +2548,7 @@ definitions:
         maxLength: 100
       mandate_id:
         type: string
+        pattern: *ULID_PATTERN
         description: ID of the mandate this payment is referring to.
       transaction_reference_id:
         type: string
@@ -2827,6 +2831,7 @@ definitions:
     properties:
       account_id:
         type: string
+        pattern: *ULID_PATTERN
         description: The payment account id
     required:
       - account_id
@@ -3711,6 +3716,7 @@ definitions:
     properties:
       account_id:
         type: string
+        pattern: *ULID_PATTERN
         description: Merchant account ID assigned by Finverse
         maxLength: 100
     required:
@@ -3720,6 +3726,7 @@ definitions:
     properties:
       account_id:
         type: string
+        pattern: *ULID_PATTERN
         description: account ID assigned by Finverse
         maxLength: 100
     required:
@@ -4045,6 +4052,7 @@ definitions:
     properties:
       mandate_id:
         type: string
+        pattern: *ULID_PATTERN
         description: Mandate ID
         maxLength: 100
       link_customizations:
@@ -4642,6 +4650,7 @@ definitions:
         maxLength: 100
       user_id:
         type: string
+        pattern: *ULID_PATTERN
         description: "A unique identifier generated after creating user (Finverse Payment User ID)"
         example: "01GY6H0JA7BS8EVGY56NSHFX2E"
         maxLength: 100
@@ -5632,6 +5641,7 @@ definitions:
     properties:
       payment_account_id:
         type: string
+        pattern: *ULID_PATTERN
         description: The payment account ID of the selected payment method
         example: 01ARZ3NDEKTSV4RRFFQ69G5FAV
       payment_method_type:
@@ -5772,6 +5782,7 @@ paths:
           description: The account id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - login_identity
 
@@ -5850,6 +5861,7 @@ paths:
           description: The account id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - login_identity
 
@@ -5880,6 +5892,7 @@ paths:
           description: The account id
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: source
           description: The source will determine what type of balance history will be returned
@@ -5915,6 +5928,7 @@ paths:
           description: The account id (ULID, example - 01EP4A1MZDHKETZFRPF0K62S6S)
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: offset
           description: default is 0
@@ -6173,6 +6187,7 @@ paths:
           name: paymentLinkId
           description: The payment link id
           type: string
+          pattern: *ULID_PATTERN
           minLength: 1
       produces:
         - application/json
@@ -6204,6 +6219,7 @@ paths:
           name: paymentLinkId
           description: The payment link id
           type: string
+          pattern: *ULID_PATTERN
           minLength: 1
       produces:
         - application/json
@@ -6695,6 +6711,7 @@ paths:
           description: The statement id
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: redirect
           description: when true, response will be http redirect; otherwise it will be json response with the download link
@@ -6787,6 +6804,7 @@ paths:
           description: Payment User Id
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: statuses
           type: array
@@ -6811,6 +6829,7 @@ paths:
           description: Payment User ID
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: body
           name: createPaymentMethodRequest
           required: true
@@ -7092,6 +7111,7 @@ paths:
           description: mandate id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - payment
 
@@ -7281,6 +7301,7 @@ paths:
         - in: query
           name: mandate_id
           type: string
+          pattern: *ULID_PATTERN
           description: The mandate the payment belongs to
         - in: query
           name: currency
@@ -7340,6 +7361,7 @@ paths:
           description: payment id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - payment
     post:
@@ -7355,6 +7377,7 @@ paths:
           description: payment id
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: body
           name: updatePaymentRequest
           description: request body for updating payment
@@ -7460,6 +7483,7 @@ paths:
           description: The mandate_id that is being authorized
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: body
           name: authorizeMandateRequest
           description: request body for authorizing a mandate
@@ -7512,6 +7536,7 @@ paths:
           description: The test payment ID
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: body
           name: paymentStatus
           description: Request body for updating the test manual payment status
@@ -7552,6 +7577,7 @@ paths:
           description: payout id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - payment
 
@@ -7634,15 +7660,19 @@ paths:
         - in: query
           name: mandate_id
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: sender_account_id
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: recipient_account_id
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: recipient_user_id
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: recipient_external_user_id
           type: string                                                    
@@ -7685,6 +7715,7 @@ paths:
           description: payout id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - payment
 
@@ -7711,6 +7742,7 @@ paths:
           description: payout id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - payment
 
@@ -7745,6 +7777,7 @@ paths:
           description: The payment user id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - payment
 
@@ -7865,6 +7898,7 @@ paths:
           description: The payment account id
           required: true
           type: string
+          pattern: *ULID_PATTERN
       tags:
         - payment
 
@@ -7916,6 +7950,7 @@ paths:
           name: paymentUserId
           required: true
           type: string
+          pattern: *ULID_PATTERN
       responses:
         200:
           description: OK
@@ -7947,6 +7982,7 @@ paths:
           name: paymentUserId
           required: true
           type: string
+          pattern: *ULID_PATTERN
         - in: body
           name: updatePaymentUserRequest
           description: request body for updating payment user
@@ -7982,6 +8018,7 @@ paths:
           name: paymentMethodId
           required: true
           type: string
+          pattern: *ULID_PATTERN
       responses:
         200:
           description: OK
@@ -8014,6 +8051,7 @@ paths:
           name: paymentMethodId
           description: The payment method id
           type: string
+          pattern: *ULID_PATTERN
           minLength: 1
       produces:
         - application/json
@@ -8138,6 +8176,7 @@ paths:
         - in: path
           name: billId
           type: string
+          pattern: *ULID_PATTERN
           required: true
       responses:
         200:
@@ -8189,6 +8228,7 @@ paths:
         - in: query
           name: user_id
           type: string
+          pattern: *ULID_PATTERN
         - in: query
           name: external_user_id
           type: string
