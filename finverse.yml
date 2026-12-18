@@ -1234,6 +1234,7 @@ definitions:
         type: array
         items:
           type: string
+          pattern: "^[a-zA-Z]+$"
           maxLength: 3
         description: institution's country filter
         example: ["HKG", "SGP"]
@@ -1291,6 +1292,7 @@ definitions:
     properties:
       ada_account_number:
         type: string
+        maxLength: 100
         description: Account Number to use for ADA setup
 
   LinkTokenResponse:
@@ -2522,6 +2524,7 @@ definitions:
         description: Amount to be paid, in currency's smallest unit or “minor unit”, as defined in ISO 4217. For example, HKD 100.01 is represented as amount = 10001 (minor unit = cents). For currencies without minor units (e.g. VND, JPY), the amount is represented as is, without modification. For example, VND 15101 is represented as amount = 15101.
       currency:
         type: string
+        pattern: "^[a-zA-Z]+$"
         example: HKD
         description: The currency code as defined in ISO 4217.
         maxLength: 3
@@ -2545,7 +2548,7 @@ definitions:
       description:
         type: string
         description: The transaction description provided to banks, which banks will show to their customers.
-        maxLength: 100
+        maxLength: 255
       mandate_id:
         type: string
         pattern: *ULID_PATTERN
@@ -2553,6 +2556,7 @@ definitions:
       transaction_reference_id:
         type: string
         description: "Deprecated: Customer's ID for this transaction"
+        maxLength: 255
       external_transaction_reference:
         type: string
         description: Customer reference for this transaction
@@ -2790,6 +2794,8 @@ definitions:
         description: The payout amount, in the minor unit of the currency
       currency:
         type: string
+        maxLength: 3
+        pattern: "^[a-zA-Z]+$"
         description: ISO 4217 currency code of the payout
       confirm:
         type: boolean
@@ -2818,9 +2824,11 @@ definitions:
     properties:
       description:
         type: string
+        maxLength: 255
         description: A description for the payout
       external_transaction_reference:
         type: string
+        maxLength: 35
         description: Any reference ID provided by the customer for this payout
     required:
       - description
@@ -3030,6 +3038,7 @@ definitions:
         minimum: 1
       currency:
         type: string
+        pattern: "^[a-zA-Z]+$"
         example: HKD
         minLength: 3
         maxLength: 3
@@ -3045,6 +3054,7 @@ definitions:
         $ref: "#/definitions/PaymentLinkSender"
       unique_reference_id:
         type: string
+        maxLength: 100
         description: Unique reference id to identifying the payment to be collected.
         minLength: 1
       payment_setup_options:
@@ -3069,7 +3079,7 @@ definitions:
     properties:
       description:
         type: string
-        maxLength: 100
+        maxLength: 255
       external_transaction_reference:
         type: string
         description: For external invoice/transaction reference
@@ -3089,13 +3099,16 @@ definitions:
     properties:
       email:
         type: string
+        maxLength: 256
         format: email
       external_user_id:
         type: string
+        maxLength: 100
         description: Customer App's user ID, representing the end-user making the payment.
         minLength: 1
       name:
         type: string
+        maxLength: 150
         description: "Accountholder name of the sender's account"
         example: "Chan Li Pak"
         minLength: 1
@@ -3736,11 +3749,14 @@ definitions:
     properties:
       name:
         type: string
+        maxLength: 150
       email:
         type: string
+        maxLength: 256
         format: email
       external_user_id:
         type: string
+        maxLength: 100
         description: Customer App's user ID, representing the end-user making the payment.
       user_type:
         $ref: "#/definitions/PaymentUserType"
@@ -3850,6 +3866,8 @@ definitions:
     properties:
       currency:
         type: string
+        maxLength: 3
+        pattern: "^[a-zA-Z]+$"
         description: ISO currency code
       start_date:
         type: string
@@ -3871,6 +3889,7 @@ definitions:
         description: Pre-set limits on the frequency and amounts of payments under this mandate.
       description:
         type: string
+        maxLength: 255
         description: End-user facing description of the mandate (used in notifications, and in payments if no description is provided)
     required:
       - currency
@@ -3880,9 +3899,12 @@ definitions:
     properties:
       dda_reference:
         type: string
+        maxLength: 35
         description: The direct debit authorization reference
       currency:
         type: string
+        maxLength: 3
+        pattern: "^[a-zA-Z]+$"
         description: ISO currency code
       start_date:
         type: string
@@ -3900,6 +3922,7 @@ definitions:
         description: Pre-set limits on the frequency and amounts of payments under this mandate.
       description:
         type: string
+        maxLength: 255
         description: End-user facing description of the mandate (used in notifications, and in payments if no description is provided)
     required:
       - currency
@@ -3943,6 +3966,7 @@ definitions:
         description: Pre-set limits on the frequency and amounts of payments under this mandate.
       description:
         type: string
+        maxLength: 255
         description: End-user facing description of the mandate (used in notifications, and in payments if no description is provided)
 
   SenderDetail:
@@ -3963,6 +3987,7 @@ definitions:
         maxItems: 10
         items:
           type: string
+          maxLength: 35
 
   PaymentSchedule:
     properties:
@@ -4077,6 +4102,7 @@ definitions:
         example: "redirect"
       redirect_uri:
         type: string
+        maxLength: 500
         description: URI to redirect to. Only needed if ui_mode = redirect
 
   MandateAuthLinkCustomizations:
@@ -4085,6 +4111,8 @@ definitions:
         type: array
         items:
           type: string
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
         description: institution's country filter
         example: ["HKG", "SGP"]
       institution_id:
@@ -4117,6 +4145,7 @@ definitions:
         example: "redirect"
       redirect_uri:
         type: string
+        maxLength: 500
         description: The URI to redirect to. Required if ui_mode is "redirect" or "auto_redirect"
       user_type:
         type: array
@@ -4470,7 +4499,7 @@ definitions:
     properties:
       accountholder_name:
         type: string
-        maxLength: 1024
+        maxLength: 150
         description: Required if manual payment provider is HK_FPS. Not required for SG_PAYNOW
 
   ManualPaymentConfirmationResponse:
@@ -4626,6 +4655,7 @@ definitions:
         description: Account number of the payment account. Optional for EXTERNAL_ACCOUNT type. If provided, account_number_masked will be auto-generated. Only one of account_number or account_number_masked can be provided.
       account_number_masked:
         type: string
+        maxLength: 100
         description: Masked account number of the payment account. Optional for EXTERNAL_ACCOUNT type. Can be provided when account_number is not available. Only one of account_number or account_number_masked can be provided.
       account_type:
         type: string
@@ -4634,12 +4664,14 @@ definitions:
         enum: [EXTERNAL_ACCOUNT]
       accountholder_name:
         type: string
+        maxLength: 150
         description: "Accountholder name of the payment account"
         example: "Chan Li Pak"
       currencies:
         type: array
         items:
           type: string
+          pattern: "^[a-zA-Z]+$"
           maxLength: 3
         description: "List of currencies supported by the payment account"
         example: ["HKD", "SGD"]
@@ -4667,7 +4699,7 @@ definitions:
     properties:
       name:
         type: string
-        maxLength: 100
+        maxLength: 150
       external_user_id:
         type: string
         maxLength: 100
@@ -4675,6 +4707,7 @@ definitions:
         $ref: "#/definitions/PaymentUserType"
       email:
         type: string
+        format: email
         maxLength: 256 # is max as specified in RFC 5321
       user_details:
         type: array
@@ -4697,6 +4730,7 @@ definitions:
         x-nullable: true
       email:
         type: string
+        format: email
         maxLength: 256 # is max as specified in RFC 5321
         x-nullable: true
       metadata:
@@ -4706,6 +4740,7 @@ definitions:
         x-nullable: true
       name:
         type: string          
+        maxLength: 150
         x-nullable: true
       next_bill_update:
         type: string
@@ -5208,6 +5243,8 @@ definitions:
             type: string
           currency:
             type: string
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
           expiry_month:
             type: integer
             format: int32
@@ -5223,6 +5260,8 @@ definitions:
             example: "F046886807590403"
           country:
             type: string
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             description: The issuer country
             example: "HK"
           funding:
@@ -5256,6 +5295,7 @@ definitions:
         example: redirect
       redirect_uri:
         type: string
+        maxLength: 500
         description: Required if user_present is true, or if ui_mode is redirect or auto_redirect
       state:
         type: string
@@ -6077,6 +6117,8 @@ paths:
           description: (Deprecated) The country the institution belongs to
           required: false
           type: string
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
         - in: query
           name: countries
           description: The countries the institution belongs to
@@ -6084,6 +6126,8 @@ paths:
           type: array
           items:
             type: string
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
         - in: query
           name: products_supported
           description: The products that this institution supports
@@ -6484,6 +6528,7 @@ paths:
           name: redirect_uri
           required: true
           type: string
+          maxLength: 500
       tags:
         - link
 
@@ -6869,6 +6914,7 @@ paths:
         - in: header
           name: Idempotency-Key
           type: string
+          maxLength: 100
           description: A random key provided by the customer, per unique payment. The purpose for the Idempotency key is to allow safe retrying without the operation being performed multiple times.
         - in: body
           name: createMandateRequest
@@ -7164,6 +7210,7 @@ paths:
         - in: header
           name: Idempotency-Key
           type: string
+          maxLength: 100
           description: A random key provided by the customer, per unique payment. The purpose for the Idempotency key is to allow safe retrying without the operation being performed multiple times.
           required: true
         - in: body
@@ -7206,6 +7253,7 @@ paths:
         - in: header
           name: Idempotency-Key
           type: string
+          maxLength: 100
           description: A random key provided by the customer, per unique payment. The purpose for the Idempotency key is to allow safe retrying without the operation being performed multiple times.
         - in: body
           name: createPaymentRequest
@@ -7306,12 +7354,16 @@ paths:
         - in: query
           name: currency
           type: string
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           description: Deprecated - The currency the payment is made in
         - in: query
           name: currencies
           type: array
           items:
             type: string
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
         - in: query
           name: offset
           description: default is 0
@@ -7593,6 +7645,7 @@ paths:
         - in: header
           name: Idempotency-Key
           type: string
+          maxLength: 100
           description: A random key provided by the customer, per unique payout. The purpose for the Idempotency key is to allow safe retrying without the operation being performed multiple times.
           required: true
         - in: body
@@ -7651,6 +7704,8 @@ paths:
           type: array
           items:
             type: string    
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
         - in: query
           name: payout_types
           type: array
@@ -7676,6 +7731,7 @@ paths:
         - in: query
           name: recipient_external_user_id
           type: string                                                    
+          maxLength: 100
         - in: query
           name: offset
           type: integer
@@ -7850,6 +7906,8 @@ paths:
           type: array
           items:
             type: string
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
           description: The currencies to filter for
         - in: query
           name: offset
@@ -8091,6 +8149,8 @@ paths:
           type: array
           items:
             type: string
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
           description: The currencies to filter for
       responses:
         200:
@@ -8232,11 +8292,14 @@ paths:
         - in: query
           name: external_user_id
           type: string
+          maxLength: 100
         - in: query
           name: currencies
           type: array
           items:
             type: string
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
         - in: query
           name: offset
           description: default is 0
