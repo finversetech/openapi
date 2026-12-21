@@ -326,9 +326,6 @@ definitions:
       token:
         type: string
         example: algorithm.claims.hmac
-      client_id:
-        type: string
-        example: someClientId
       customer_app_id:
         type: string
         example: 01ARZ3NDEKTSV4RRFFQ69G5FAV
@@ -399,7 +396,6 @@ definitions:
     required:
       - "customer_app_id"
       - "login_identity_id"
-      - "client_id"
       - "subject"
 
   GetAccountResponse:
