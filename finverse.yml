@@ -3054,7 +3054,6 @@ definitions:
         $ref: "#/definitions/PaymentLinkSender"
       unique_reference_id:
         type: string
-        maxLength: 100
         description: Unique reference id to identifying the payment to be collected.
         minLength: 1
       payment_setup_options:
