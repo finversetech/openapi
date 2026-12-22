@@ -50,6 +50,8 @@ tags:
     name: link
   - description: Payment endpoints
     name: payment
+  - description: Bank feed endpoints
+    name: bank_feed
 
 definitions:
   FvDecimal:
@@ -627,6 +629,156 @@ definitions:
         example: "69.00"
     required:
       - value
+
+  BankFeedAmount:
+    properties:
+      currency:
+        type: string
+        example: "SGD"
+      value:
+        type: integer
+        example: 10050
+        description: The amount in the currency's smallest unit, or "minor unit", as defined in ISO 4217. For example, SGD 100.50 is 10050. A debit is negative.
+    required:
+      - currency
+      - value
+
+  BankFeedAccount:
+    properties:
+      account_id:
+        type: string
+        example: 01HYCM02F2WZ4BXTBW2GS0YAVD
+      account_name:
+        type: string
+        example: "Savings Account"
+      account_currency:
+        type: string
+        example: "SGD"
+      account_number:
+        type: string
+        example: "1234567890"
+      account_number_masked:
+        type: string
+        example: "XXXXXX7890"
+      account_type:
+        $ref: "#/definitions/AccountType"
+      created_at:
+        type: string
+        format: date-time
+        x-nullable: true
+      updated_at:
+        type: string
+        format: date-time
+        x-nullable: true
+    required:
+      - account_id
+      - account_name
+      - account_currency
+      - account_number
+      - account_number_masked
+      - account_type
+
+  BankFeedTransactionDetails:
+    description: For transactions from the United Overseas Bank (UOB) API, the response does not include counterparty_name, fps_reference, type or subtype. For transactions from other banks, it includes each of these fields if the bank shows a value.
+    properties:
+      bank_reference:
+        type: string
+        description: The reference that the bank gives the transaction
+        example: "FRN20240312PAYC0111547753897"
+      counterparty_name:
+        type: string
+        description: The name of the other party
+      fps_reference:
+        type: string
+        description: The reference of a payment on FPS, the Hong Kong Faster Payment System
+      type:
+        type: string
+        description: The transaction type that the bank shows
+      subtype:
+        type: string
+        description: The transaction subtype that the bank shows
+
+  BankFeedTransaction:
+    properties:
+      transaction_id:
+        type: string
+        example: 01HYCM0QH9RAJRGQNQ90CV8DF0
+      account_id:
+        type: string
+        description: The bank feed account of the transaction. It is an empty string if Finverse saved the transaction without an account.
+        example: 01HYCM02F2WZ4BXTBW2GS0YAVD
+      amount:
+        $ref: "#/definitions/BankFeedAmount"
+      description:
+        type: string
+        example: "Inward Trf- Fast OTHR XD2"
+      posted_date:
+        type: string
+        format: date
+      transaction_time:
+        type: string
+        format: date-time
+        x-nullable: true
+      transaction_reference:
+        type: string
+        example: "67891234"
+      transaction_details:
+        $ref: "#/definitions/BankFeedTransactionDetails"
+      is_reconciled:
+        type: boolean
+      payment_id:
+        type: string
+        description: The payment that the transaction is reconciled with
+        example: 01JC8ZK3Q6V1M0WQ4R7T2Y9B5N
+      created_at:
+        type: string
+        format: date-time
+        x-nullable: true
+      updated_at:
+        type: string
+        format: date-time
+        x-nullable: true
+    required:
+      - transaction_id
+      - account_id
+      - amount
+      - description
+      - posted_date
+      - transaction_details
+      - is_reconciled
+
+  ListBankFeedTransactionsResponse:
+    properties:
+      accounts:
+        type: array
+        description: The bank feed accounts of the transactions in this response, newest first
+        items:
+          $ref: "#/definitions/BankFeedAccount"
+      transactions:
+        type: array
+        items:
+          $ref: "#/definitions/BankFeedTransaction"
+      total_transactions:
+        type: integer
+        description: The number of transactions that match the filters
+    required:
+      - accounts
+      - transactions
+      - total_transactions
+
+  ListBankFeedAccountsResponse:
+    properties:
+      accounts:
+        type: array
+        description: The newest 1,000 bank feed accounts, newest first
+        items:
+          $ref: "#/definitions/BankFeedAccount"
+      total_accounts:
+        type: integer
+        description: The number of bank feed accounts of the customer, even if the customer has more than 1,000
+    required:
+      - accounts
+      - total_accounts
 
   Transaction:
     properties:
@@ -7233,6 +7385,74 @@ paths:
             $ref: "#/definitions/ErrBodyModelV2"
       tags:
         - payment
+
+  /bank_feed/transactions:
+    get:
+      description: List the bank feed transactions of the customer, newest first. The response also has the bank feed accounts of the returned transactions.
+      operationId: listBankFeedTransactions
+      security:
+        - Oauth2: [bankFeedTransaction:list]
+      produces:
+        - application/json
+      parameters:
+        - in: query
+          name: date_from
+          type: string
+          format: date
+          description: ISO format (YYYY-MM-DD), inclusive. The API compares this date with the transaction time in UTC. A transaction without a transaction time never matches this filter.
+        - in: query
+          name: date_to
+          type: string
+          format: date
+          description: ISO format (YYYY-MM-DD), inclusive. The API compares this date with the transaction time in UTC. A transaction without a transaction time never matches this filter.
+        - in: query
+          name: account_id
+          type: string
+          description: Return only the transactions of this bank feed account
+        - in: query
+          name: offset
+          required: false
+          type: integer
+          default: 0
+          minimum: 0
+        - in: query
+          name: limit
+          required: false
+          type: integer
+          default: 500
+          minimum: 1
+          maximum: 1000
+      responses:
+        200:
+          description: Successful
+          schema:
+            $ref: "#/definitions/ListBankFeedTransactionsResponse"
+        400:
+          description: Invalid Request
+          schema:
+            $ref: "#/definitions/ErrBodyModelV2"
+      tags:
+        - bank_feed
+
+  /bank_feed/accounts:
+    get:
+      description: List the bank feed accounts of the customer, newest first. Returns at most 1,000 accounts.
+      operationId: listBankFeedAccounts
+      security:
+        - Oauth2: [bankFeedAccount:list]
+      produces:
+        - application/json
+      responses:
+        200:
+          description: Successful
+          schema:
+            $ref: "#/definitions/ListBankFeedAccountsResponse"
+        400:
+          description: Invalid Request
+          schema:
+            $ref: "#/definitions/ErrBodyModelV2"
+      tags:
+        - bank_feed
 
   /payments:
     post:
