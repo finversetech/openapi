@@ -1528,6 +1528,9 @@ definitions:
       success:
         type: boolean
         example: true
+      payment_method_reuse_token:
+        type: string
+        description: Secret token which lets the end user's browser reuse the payment method, only present when a new token was created
     required:
       - success
 
@@ -5887,6 +5890,12 @@ definitions:
       processor_redirect_uri:
         type: string
         description: URL to redirect to for making the payment
+      payment_method_id:
+        type: string
+        description: ID of the payment method being set up, only present when a stored payment method was created
+      payment_method_reuse_token:
+        type: string
+        description: Secret token which lets the end user's browser reuse the payment method, only present when a new token was created
 
 paths:
   /jwks:
