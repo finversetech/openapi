@@ -3207,6 +3207,7 @@ definitions:
         type: string
         description: Unique reference id to identifying the payment to be collected.
         minLength: 1
+        maxLength: 255
       payment_setup_options:
         type: object
         description: Optional field indicating if mandatory AUTOPAY should be set
